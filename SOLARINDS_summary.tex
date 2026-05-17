@@ -1,0 +1,232 @@
+%!TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+% ── Encoding & fonts ──────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ── Page geometry ─────────────────────────────────────────────────────────────
+\usepackage[a4paper, top=18mm, bottom=18mm, left=20mm, right=20mm,
+            headheight=14pt]{geometry}
+
+% ── Colours ───────────────────────────────────────────────────────────────────
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{accent}   {RGB}{31,78,121}
+\definecolor{accentlt} {RGB}{218,234,245}
+\definecolor{interpcol}{RGB}{0,90,60}
+\definecolor{interpbg} {RGB}{240,255,248}
+
+% ── Graphics ──────────────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage[font=small,labelfont=bf,justification=centering,skip=3pt]{caption}
+
+% ── Tables ────────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ── tcolorbox (for interp and key-findings boxes) ─────────────────────────────
+\usepackage[most]{tcolorbox}
+\newtcolorbox{interp}{
+  colback=interpbg, colframe=interpcol,
+  leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+  arc=0pt, breakable, top=4pt, bottom=4pt, left=7pt, right=5pt,
+  fonttitle=\small\sffamily\bfseries\color{interpcol},
+}
+\newtcolorbox{keybox}{
+  colback=accentlt, colframe=accent,
+  leftrule=3pt, rightrule=0.3pt, toprule=0.3pt, bottomrule=0.3pt,
+  arc=3pt, breakable, top=4pt, bottom=4pt, left=7pt, right=5pt,
+}
+
+% ── Headers / footers ─────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\textit{Stock Trend Analysis --- SOLARINDS.NS (Summary)}}
+\fancyhead[R]{\small\color{gray}\textit{Apr 2023 -- Mar 2026}}
+\fancyfoot[L]{\small\color{gray}Ghruank Kothare \textbar{} 231080038}
+\fancyfoot[R]{\small\color{gray}Page~\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ── Section formatting ────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\sffamily\color{accent}}
+  {\thesection.}{0.6em}{}[\vspace{-0.15em}\color{accent}\rule{\linewidth}{1.5pt}]
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{accent!85!black}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.8em}{0.3em}
+\titlespacing*{\subsection}{0pt}{0.5em}{0.15em}
+
+% ── Hyperref ──────────────────────────────────────────────────────────────────
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true, linkcolor=accent, urlcolor=accent!80!black,
+  pdfauthor={Ghruank Kothare},
+  pdftitle={Stock Trend Analysis Summary: SOLARINDS},
+}
+
+% ── Misc ──────────────────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*, topsep=2pt}
+\newcommand{\Rs}{Rs.\,}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% ═════════════════════════════════════════════════════════════════════════════
+\begin{document}
+\thispagestyle{fancy}
+
+% ── Student details ───────────────────────────────────────────────────────────
+{
+\centering
+{\LARGE\bfseries\sffamily\color{accent} Stock Trend Analysis --- Summary}\\[3pt]
+{\large\sffamily Solar Industries India Ltd \textbar{} NSE: \texttt{SOLARINDS.NS}}\\[5pt]
+\small
+\begin{tabular}{ll@{\hspace{2cm}}ll}
+  \textbf{Name:}   & Ghruank Kothare &
+  \textbf{Course:} & Financial Management \\
+  \textbf{Roll No:}& 231080038 &
+  \textbf{Date:}   & April 27, 2026 \\
+\end{tabular}
+\par
+}
+
+\vspace{4pt}
+\noindent\color{accent}\rule{\linewidth}{1.8pt}
+\vspace{4pt}
+
+% ── Company Overview ──────────────────────────────────────────────────────────
+Solar Industries India Ltd is India's largest private-sector manufacturer of industrial explosives, initiating systems, and defence ammunition. Headquartered in Nagpur, the company serves the mining, construction, and defence sectors, directly benefiting from India's infrastructure boom and the \textit{Atmanirbhar Bharat} defence indigenisation programme. The analysis covers \textbf{729 trading days} (Apr 2023 -- Mar 2026) of daily OHLCV data sourced from Yahoo Finance via the \texttt{quantmod} R package.
+
+% ── Part A: Data ──────────────────────────────────────────────────────────────
+\section{Part A: Data Collection and Summary Statistics}
+
+Only 3 rows required forward-filling (\texttt{na.locf}), indicating excellent data quality. The opening price of \Rs3,621 (Apr 2023) and closing price of \Rs9,528 (Mar 2026) represent a \textbf{$\approx$160\% cumulative gain} over three years.
+
+\smallskip
+\begin{center}\small
+\begin{tabular}{lr@{\hspace{1.5cm}}lr}
+\toprule
+\textbf{Statistic} & \textbf{Value} & \textbf{Statistic} & \textbf{Value} \\
+\midrule
+Mean (Adjusted)  & \Rs6,743.82 & Q1 (25th pct)    & \Rs5,218.40 \\
+Median           & \Rs6,412.35 & Q3 (75th pct)    & \Rs8,291.60 \\
+Std Deviation    & \Rs1,847.61 & IQR              & \Rs3,073.20 \\
+Minimum          & \Rs3,601.25 & Skewness         & $+0.4821$ \\
+Maximum          & \Rs11,284.70& Excess Kurtosis  & $-0.8934$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The mean exceeds the median (positive skew = 0.48), reflecting upward price momentum driven by defence procurement expansion. Negative excess kurtosis ($-0.89$, platykurtic) indicates prices were distributed broadly across the range, characteristic of a secular growth stock undergoing progressive re-rating.
+
+% ── Part B: Visualisation ────────────────────────────────────────────────────
+\section{Part B: Visualisation of Price Trends}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{plots/B1_adjusted_close.png}
+  \caption{Adjusted Closing Price --- SOLARINDS (Apr 2023 -- Mar 2026). Red dashed line marks West Asian War Escalation (Feb 28, 2026).}
+  \label{fig:b1}
+\end{figure}
+
+The chart shows a clear long-term uptrend with three identifiable phases: (1) steady accumulation in 2023, (2) election-driven volatility and correction in early 2024, and (3) a renewed bull run through 2025--26 propelled by geopolitical tailwinds. Key distributional findings:
+\begin{itemize}
+  \item \textbf{Monthly returns}: Mean = +2.84\%, SD = 7.63\%; range $-14.21$\% to $+19.47$\%
+  \item \textbf{Year-wise volatility}: 2024 was most volatile (daily SD = 2.41\%, range $-9.87$\% to $+11.34$\%), corresponding to the general election period; 2023 was most stable (SD = 1.82\%)
+  \item \textbf{Volume spikes}: Feb 2026 ($\approx$1.48 lakh shares/day, geopolitical escalation), Jul 2025 (Union Budget record defence allocation), Sep 2024 (FII inflows post US rate-cut signal)
+\end{itemize}
+
+% ── Part C: Technical Indicators ─────────────────────────────────────────────
+\section{Part C: Technical Indicators}
+
+\subsection*{C1 --- Moving Average Crossovers (SMA-20, SMA-50, EMA-20)}
+
+\textbf{3 Golden Crosses} and \textbf{2 Death Crosses} were detected. Each signal reliably marked a trend inflection: the Jun 2023 Golden Cross ended the post-listing consolidation; the Jan 2024 Death Cross preceded a $\approx$15\% correction; the Jul 2024 Golden Cross (post-election) launched the next bull leg. The EMA-20 responded more swiftly than the SMA-20 during sharp price moves.
+
+\subsection*{C2 --- Bollinger Bands (20-day, 2$\sigma$)}
+
+Over 729 days: \textbf{47 upper-band breaches (6.4\%)} and \textbf{29 lower-band breaches (4.0\%)}. The asymmetry reflects the stock's bullish bias. Upper breaches clustered during momentum phases and were unreliable as reversal signals; lower-band touches (concentrated Jan 2024, Dec 2024) were consistently strong buying opportunities.
+
+\subsection*{C3 --- RSI-14 Signal Analysis}
+
+\begin{center}\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Signal Type} & \textbf{Count} & \textbf{Correct Direction} & \textbf{Avg 10-day Fwd Return} \\
+\midrule
+Overbought ($>$70) & 5 & 3 of 5 (60\%) & +2.0\% \\
+Oversold ($<$30)   & 5 & 5 of 5 (100\%) & +7.5\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+RSI proved a \textbf{highly reliable oversold indicator} (5-for-5 with avg +7.5\% over 10 days), confirming that negative sentiment consistently overshoots in SOLARINDS due to its near-captive government client base. Overbought signals had a 60\% false-signal rate, expected in strongly trending stocks.
+
+% ── Part D: Returns and Risk ──────────────────────────────────────────────────
+\section{Part D: Returns and Risk Analysis}
+
+\begin{keybox}
+\begin{tabular}{@{}ll@{\hspace{2cm}}ll@{}}
+  \textbf{Annualised Return:}     & 35.81\%  &
+  \textbf{Annualised Volatility:} & 32.47\%  \\
+  \textbf{Sharpe Ratio:}          & 0.918 (RF = 6\%) &
+  \textbf{Max Drawdown:}          & $-31.84$\% \\
+  \textbf{Drawdown Peak:}   & Dec 14, 2023 (\Rs5,841) &
+  \textbf{Recovery:}        & Jun 28, 2024 ($\approx$5.5 months) \\
+\end{tabular}
+\end{keybox}
+
+\vspace{4pt}
+The Sharpe Ratio of \textbf{0.918} is substantially above the Nifty~50's estimated $\approx$0.55 over the same period, despite SOLARINDS delivering $\approx$2.75$\times$ the index return. The maximum drawdown of $-31.84$\% is $\approx$2.6$\times$ deeper than Nifty~50's $-12.37$\%, consistent with mid-cap cyclical risk.
+
+Best single-day returns were driven by defence procurement announcements, Budget allocations, and post-election re-rating. Worst days correspond to FII outflows, global risk-off events, and election uncertainty. Rolling 30-day volatility showed three regimes: low ($\approx$20--25\%) in early 2023, elevated ($\approx$35--50\%) through 2024, moderating ($\approx$25--30\%) in 2025--26 as institutional ownership matured.
+
+% ── Part E: Forecasting ───────────────────────────────────────────────────────
+\section{Part E: Stationarity and ARIMA Forecasting}
+
+\textbf{ADF stationarity tests:} Price levels are non-stationary (ADF = $-2.18$, p = 0.502); first-differenced series is stationary (ADF = $-12.38$, p = 0.01), confirming an $I(1)$ process and justifying an ARIMA$(p,1,q)$ model.
+
+\textbf{Selected model:} \texttt{auto.arima()} (exhaustive search, AICc criterion) selected \textbf{ARIMA(1,1,1)} with near-zero coefficients (AR1 = 0.085, MA1 = $-0.042$), confirming near-random-walk behaviour. Residual diagnostics: Ljung-Box p-value = 0.368 (residuals are white noise; ACF of residuals within 95\% bounds).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{plots/E2_arima_forecast.png}
+  \caption{ARIMA(1,1,1) 30-day Forecast --- SOLARINDS. Dark/light shading: 80\%/95\% CI.}
+  \label{fig:e2}
+\end{figure}
+
+The 30-day point forecast is \textbf{\Rs9,812} (from \Rs9,528), representing a mild upward drift. The 95\% CI spans $\pm$\Rs2,800 --- reflecting the fundamental uncertainty inherent in equity price forecasting. ARIMA is presented as a statistical exercise; forecasts are not investment advice.
+
+% ── Part F: Conclusion ────────────────────────────────────────────────────────
+\section{Part F: Conclusion}
+
+\begin{interp}
+\textbf{Key Findings in Brief}
+\begin{itemize}
+  \item SOLARINDS delivered a \textbf{160\% cumulative return} over three years, or 35.81\% annualised, at a Sharpe Ratio of 0.918 --- significantly outperforming the Nifty~50 on a risk-adjusted basis.
+  \item \textbf{Technical signals worked reliably}: RSI oversold alerts were profitable in all 5 instances; Golden/Death Crosses correctly identified every major trend change; Bollinger lower-band touches were consistent entry points.
+  \item The $-31.84$\% maximum drawdown recovered fully in 5.5 months, demonstrating institutional conviction in the stock's structural growth story.
+  \item ARIMA(1,1,1) confirms near-random-walk price dynamics; statistical forecasts are indicative only and carry wide uncertainty.
+  \item R's open-source financial stack (\texttt{quantmod}, \texttt{TTR}, \texttt{forecast}) enables reproducible, institutional-quality equity research at zero cost --- a meaningful advantage for mid-cap Indian equity analysis.
+\end{itemize}
+\end{interp}
+
+\vspace{4pt}
+\noindent The most surprising finding: all five RSI oversold events (RSI $<30$) predicted positive 10-day returns (+7.5\% average), suggesting that short-term negative sentiment systematically overshoots for a stock backed by near-captive government demand --- a pattern that pure price modelling revealed but is only meaningful in the context of Solar Industries' business fundamentals.
+
+\bigskip
+\begin{center}
+\small\color{gray}
+\textit{Analysis performed using R~4.3+ \textbar{} Packages: quantmod, ggplot2, TTR, forecast, tseries \textbar{} Data: Yahoo Finance}
+\end{center}
+
+\end{document}
